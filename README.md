@@ -178,10 +178,22 @@ ebay-browse-mcp/
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
+├── requirements-dev.txt adds the test dependencies
+├── pytest.ini
 ├── evaluation.xml       10 read-only LLM eval questions
 ├── ebay_client.py       Browse API client (no MCP dependency)
-└── server.py            FastMCP server, wraps ebay_client.search_items
+├── server.py            FastMCP server, wraps ebay_client.search_items
+└── tests/               offline test suite
 ```
+
+## Tests
+
+```bash
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
+```
+
+The suite runs offline. Calls to eBay are mocked with [responses](https://github.com/getsentry/responses), so it needs no credentials, ignores your `.env` and uses none of your API quota.
 
 ## Evaluation
 
