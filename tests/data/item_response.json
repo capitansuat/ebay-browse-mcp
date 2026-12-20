@@ -1,0 +1,80 @@
+{
+  "itemId": "v1|110551991234|0",
+  "sellerItemRevision": "3",
+  "title": "Lenovo ThinkPad X1 Carbon Gen 9 14\" i7-1165G7 16GB RAM 512GB SSD Win 11 Pro",
+  "subtitle": "Grade A refurbished - 12 month warranty",
+  "shortDescription": "Lenovo ThinkPad X1 Carbon Gen 9. Intel Core i7-1165G7, 16GB RAM, 512GB SSD, 14 inch display, Windows 11 Pro.",
+  "price": {"value": "449.99", "currency": "GBP"},
+  "categoryPath": "Computers/Tablets & Networking|Laptops & Netbooks|PC Laptops & Netbooks",
+  "categoryIdPath": "58058|175672|177",
+  "condition": "Used",
+  "conditionId": "3000",
+  "itemLocation": {"city": "Manchester", "postalCode": "M1***", "country": "GB"},
+  "image": {"imageUrl": "https://i.ebayimg.com/images/g/x1c9AAOSw/s-l1600.jpg", "width": 1600, "height": 1200},
+  "additionalImages": [
+    {"imageUrl": "https://i.ebayimg.com/images/g/x1c9BBOSw/s-l1600.jpg", "width": 1600, "height": 1200},
+    {"imageUrl": "https://i.ebayimg.com/images/g/x1c9CCOSw/s-l1600.jpg", "width": 1600, "height": 1200}
+  ],
+  "brand": "Lenovo",
+  "mpn": "20XW005JUK",
+  "itemCreationDate": "2026-11-02T09:15:00.000Z",
+  "seller": {
+    "username": "refurb_laptops_uk",
+    "feedbackPercentage": "99.4",
+    "feedbackScore": 15234
+  },
+  "estimatedAvailabilities": [
+    {
+      "deliveryOptions": ["SHIP_TO_HOME"],
+      "estimatedAvailabilityStatus": "IN_STOCK",
+      "estimatedAvailableQuantity": 4,
+      "estimatedSoldQuantity": 11,
+      "estimatedRemainingQuantity": 4
+    }
+  ],
+  "shippingOptions": [
+    {
+      "shippingServiceCode": "Royal Mail Tracked 48",
+      "shippingCarrierCode": "Royal Mail",
+      "type": "Economy Delivery",
+      "shippingCost": {"value": "0.00", "currency": "GBP"},
+      "quantityUsedForEstimate": 1,
+      "minEstimatedDeliveryDate": "2026-12-22T00:00:00.000Z",
+      "maxEstimatedDeliveryDate": "2026-12-24T00:00:00.000Z",
+      "shippingCostType": "FIXED"
+    },
+    {
+      "shippingServiceCode": "DPD Next Day",
+      "shippingCarrierCode": "DPD",
+      "type": "Expedited Delivery",
+      "shippingCost": {"value": "9.99", "currency": "GBP"},
+      "quantityUsedForEstimate": 1,
+      "minEstimatedDeliveryDate": "2026-12-21T00:00:00.000Z",
+      "maxEstimatedDeliveryDate": "2026-12-21T00:00:00.000Z",
+      "shippingCostType": "FIXED"
+    }
+  ],
+  "returnTerms": {
+    "returnsAccepted": true,
+    "refundMethod": "MONEY_BACK",
+    "returnShippingCostPayer": "SELLER",
+    "returnPeriod": {"value": 30, "unit": "CALENDAR_DAY"}
+  },
+  "localizedAspects": [
+    {"type": "STRING", "name": "Brand", "value": "Lenovo"},
+    {"type": "STRING", "name": "Processor", "value": "Intel Core i7 11th Gen."},
+    {"type": "STRING", "name": "RAM Size", "value": "16 GB"},
+    {"type": "STRING", "name": "SSD Capacity", "value": "512 GB"}
+  ],
+  "topRatedBuyingExperience": true,
+  "buyingOptions": ["FIXED_PRICE", "BEST_OFFER"],
+  "itemWebUrl": "https://www.sandbox.ebay.co.uk/itm/110551991234",
+  "description": "<style>.listing{font-family:Arial,sans-serif}</style><!-- template v3 --><div class=\"listing\"><h2>ThinkPad X1 Carbon Gen 9</h2><p>Grade&nbsp;A refurbished &amp; fully tested.<br>12&nbsp;month warranty.</p><ul><li>Intel Core i7-1165G7</li><li>16GB RAM / 512GB SSD</li></ul><script>trackView(110551991234)</script></div>",
+  "enabledForGuestCheckout": true,
+  "eligibleForInlineCheckout": true,
+  "legacyItemId": "110551991234",
+  "priorityListing": false,
+  "adultOnly": false,
+  "categoryId": "177",
+  "listingMarketplaceId": "EBAY_GB"
+}

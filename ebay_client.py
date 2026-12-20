@@ -69,6 +69,7 @@ def search_items(
     limit: int = 10,
     filter_expr: Optional[str] = None,
     sort: Optional[str] = None,
+    offset: int = 0,
 ) -> dict:
     """Search eBay listings via the Browse API.
 
@@ -79,11 +80,15 @@ def search_items(
             "price:[100..500],priceCurrency:GBP,conditions:{NEW}"
         sort: "price" (ascending), "-price" (descending),
             "newlyListed", or "endingSoonest". Default is Best Match.
+        offset: Number of results to skip (default 0). The Browse API
+            only accepts multiples of limit, up to 9999.
 
     Returns:
         Raw Browse API response dict (itemSummaries, total, etc).
     """
     params = {"q": query, "limit": max(1, min(limit, 200))}
+    if offset > 0:
+        params["offset"] = offset
     if filter_expr:
         params["filter"] = filter_expr
     if sort:

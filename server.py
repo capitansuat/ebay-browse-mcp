@@ -18,6 +18,7 @@ def search_ebay(
     limit: int = 10,
     filter_expr: Optional[str] = None,
     sort: Optional[str] = None,
+    offset: int = 0,
 ) -> dict:
     """Search eBay listings via the Browse API.
 
@@ -33,24 +34,38 @@ def search_ebay(
             Combine with commas.
         sort: "price" (ascending), "-price" (descending),
             "newlyListed", "endingSoonest". Default is Best Match.
+        offset: Number of results to skip (default 0). Must be a multiple
+            of limit. To page through results, repeat the call with the
+            "next_offset" of the previous response.
 
     Returns:
         Simplified dict with: environment, marketplace, query, total,
-        returned, and items list. Each item includes "item_id" which can
-        be passed to get_item_details for the full record.
+        returned, next_offset, and items list. "next_offset" is None on
+        the last page. Each item includes "item_id" which can be passed
+        to get_item_details for the full record, "buying_options"
+        (FIXED_PRICE, AUCTION, BEST_OFFER) and "shipping_cost". Auctions
+        also carry "current_bid", "bid_count" and "end_date".
     """
-    raw = search_items(query=query, limit=limit, filter_expr=filter_expr, sort=sort)
+    raw = search_items(
+        query=query, limit=limit, filter_expr=filter_expr, sort=sort, offset=offset
+    )
 
     items = []
     for it in raw.get("itemSummaries", []):
         price = it.get("price") or {}
         seller = it.get("seller") or {}
+        shipping = (it.get("shippingOptions") or [{}])[0]
         items.append({
             "item_id": it.get("itemId"),
             "title": it.get("title"),
             "price": price.get("value"),
             "currency": price.get("currency"),
             "condition": it.get("condition"),
+            "buying_options": it.get("buyingOptions"),
+            "current_bid": (it.get("currentBidPrice") or {}).get("value"),
+            "bid_count": it.get("bidCount"),
+            "end_date": it.get("itemEndDate"),
+            "shipping_cost": (shipping.get("shippingCost") or {}).get("value"),
             "seller_username": seller.get("username"),
             "seller_feedback_pct": seller.get("feedbackPercentage"),
             "seller_feedback_score": seller.get("feedbackScore"),
@@ -59,12 +74,20 @@ def search_ebay(
             "image": (it.get("image") or {}).get("imageUrl"),
         })
 
+    # eBay advises against paging on "total". "next" is only present when
+    # another page exists, and the response reports the page it served.
+    next_offset = None
+    page_offset, page_limit = raw.get("offset"), raw.get("limit")
+    if raw.get("next") and page_offset is not None and page_limit:
+        next_offset = page_offset + page_limit
+
     return {
         "environment": ENV,
         "marketplace": MARKETPLACE,
         "query": query,
         "total": raw.get("total", 0),
         "returned": len(items),
+        "next_offset": next_offset,
         "items": items,
     }
 

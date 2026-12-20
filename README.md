@@ -143,8 +143,13 @@ Once registered, restart the host and the `search_ebay` and `get_item_details` t
 | `limit` | integer | no (default 10) | Number of results, 1-200 |
 | `filter_expr` | string | no | Browse API filter syntax, see below |
 | `sort` | string | no | `price`, `-price`, `newlyListed`, `endingSoonest` |
+| `offset` | integer | no (default 0) | Number of results to skip, a multiple of `limit` |
 
 Returns a list of items. Each item includes an `item_id` field (format `v1|<numeric>|0`) that can be passed to `get_item_details` for the full record.
+
+Items also report `buying_options` (`FIXED_PRICE`, `AUCTION`, `BEST_OFFER`) and `shipping_cost`, so fixed-price listings and auctions can be told apart and compared on total cost. Auctions add `current_bid`, `bid_count` and `end_date`.
+
+To page through results, pass the `next_offset` value of a response as the `offset` of the next call. `next_offset` is `null` on the last page.
 
 ### Filter examples
 
@@ -178,10 +183,22 @@ ebay-browse-mcp/
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
+├── requirements-dev.txt adds the test dependencies
+├── pytest.ini
 ├── evaluation.xml       10 read-only LLM eval questions
 ├── ebay_client.py       Browse API client (no MCP dependency)
-└── server.py            FastMCP server, wraps ebay_client.search_items
+├── server.py            FastMCP server, wraps ebay_client.search_items
+└── tests/               offline test suite
 ```
+
+## Tests
+
+```bash
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
+```
+
+The suite runs offline. Calls to eBay are mocked with [responses](https://github.com/getsentry/responses), so it needs no credentials, ignores your `.env` and uses none of your API quota.
 
 ## Evaluation
 
