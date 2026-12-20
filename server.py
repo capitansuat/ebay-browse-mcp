@@ -3,6 +3,7 @@
 Works with any MCP-compatible host (Claude Desktop, Cursor, VS Code Copilot,
 Cline, Continue, Zed, Windsurf, LM Studio, Goose, etc).
 """
+from html.parser import HTMLParser
 from typing import Optional
 
 from mcp.server.fastmcp import FastMCP
@@ -10,6 +11,69 @@ from mcp.server.fastmcp import FastMCP
 from ebay_client import ENV, MARKETPLACE, get_item, search_items
 
 mcp = FastMCP("ebay-browse")
+
+# Elements that start a new line of text. Table cells stay on the row's
+# line but must not run into each other.
+_LINE_TAGS = frozenset({
+    "address", "article", "aside", "blockquote", "br", "caption", "center",
+    "dd", "div", "dl", "dt", "figcaption", "figure", "footer", "form", "h1",
+    "h2", "h3", "h4", "h5", "h6", "header", "hr", "li", "main", "nav", "ol",
+    "p", "pre", "section", "table", "tr", "ul",
+})
+_CELL_TAGS = frozenset({"td", "th"})
+_UNRENDERED_TAGS = frozenset({"script", "style", "title"})
+
+
+class _TextExtractor(HTMLParser):
+    """Collects the text of an HTML document as lines of chunks.
+
+    Markup, comments, scripts, style sheets and the title are left out.
+    """
+
+    def __init__(self):
+        super().__init__()
+        self.lines = [[]]
+        self._unrendered = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag in _UNRENDERED_TAGS:
+            self._unrendered = True
+        self._separate(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        # Browsers ignore the slash in <script/>, so what follows it stays
+        # unrendered until the closing tag.
+        self.handle_starttag(tag, attrs)
+
+    def handle_endtag(self, tag):
+        if tag in _UNRENDERED_TAGS:
+            self._unrendered = False
+        self._separate(tag)
+
+    def handle_data(self, data):
+        if not self._unrendered:
+            self.lines[-1].append(data)
+
+    def _separate(self, tag):
+        if tag in _LINE_TAGS:
+            self.lines.append([])
+        elif tag in _CELL_TAGS:
+            self.lines[-1].append(" ")
+
+
+def _html_to_text(markup: str) -> str:
+    """Reduce seller HTML to plain text, one line per block element."""
+    parser = _TextExtractor()
+    try:
+        parser.feed(markup)
+        parser.close()
+    except AssertionError:
+        # Older Python patch releases raise on some malformed markup. The
+        # text read up to that point is still worth returning.
+        pass
+    # Whitespace in the source, line breaks included, is insignificant in HTML.
+    lines = (" ".join("".join(chunks).split()) for chunks in parser.lines)
+    return "\n".join(line for line in lines if line)
 
 
 @mcp.tool()
@@ -70,12 +134,16 @@ def search_ebay(
 
 
 @mcp.tool()
-def get_item_details(item_id: str, fieldgroups: Optional[str] = None) -> dict:
+def get_item_details(
+    item_id: str,
+    fieldgroups: Optional[str] = None,
+    max_description_chars: int = 2000,
+) -> dict:
     """Retrieve full details of a specific eBay item.
 
     Use this when search_ebay has surfaced an item and you need richer
-    information: full description, item specifics (aspects), shipping
-    options, return policy, all images, seller details, etc.
+    information: the seller's description, item specifics (aspects),
+    shipping options, return policy, all images, seller details, etc.
 
     Args:
         item_id: REST item identifier from search_ebay's "item_id" field
@@ -86,14 +154,27 @@ def get_item_details(item_id: str, fieldgroups: Optional[str] = None) -> dict:
             - "COMPACT": small subset for change detection (price,
               availability, revision id, top-rated status)
             - "PRODUCT": default plus product catalogue info
+        max_description_chars: Longest description to return (default
+            2000). Use 0 to leave the description out.
 
     Returns:
         Simplified dict with the most useful fields: title, price,
         condition, description, item specifics, images, shipping options,
-        return policy, seller, location, and url. The "raw" key holds the
-        full Browse API response in case anything was filtered out.
+        return policy, seller, location, and url. The description is the
+        seller's own text with the HTML removed; "description_truncated"
+        is true when it was cut to max_description_chars.
     """
     raw = get_item(item_id=item_id, fieldgroups=fieldgroups)
+
+    # Seller descriptions are arbitrary HTML with no useful size limit, so
+    # the model is given bounded plain text rather than the markup.
+    description = raw.get("description")
+    description_truncated = False
+    if description is not None:
+        description = _html_to_text(description)
+        limit = max(0, max_description_chars)
+        description_truncated = len(description) > limit
+        description = description[:limit]
 
     price = raw.get("price") or {}
     seller = raw.get("seller") or {}
@@ -134,7 +215,8 @@ def get_item_details(item_id: str, fieldgroups: Optional[str] = None) -> dict:
         "title": raw.get("title"),
         "subtitle": raw.get("subtitle"),
         "short_description": raw.get("shortDescription"),
-        "description": raw.get("description"),
+        "description": description,
+        "description_truncated": description_truncated,
         "price": price.get("value"),
         "currency": price.get("currency"),
         "condition": raw.get("condition"),

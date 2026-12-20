@@ -1,0 +1,85 @@
+{
+  "href": "https://api.sandbox.ebay.com/buy/browse/v1/item_summary/search?q=thinkpad+x1+carbon&limit=2&offset=0",
+  "total": 137,
+  "next": "https://api.sandbox.ebay.com/buy/browse/v1/item_summary/search?q=thinkpad+x1+carbon&limit=2&offset=2",
+  "limit": 2,
+  "offset": 0,
+  "itemSummaries": [
+    {
+      "itemId": "v1|110551991234|0",
+      "title": "Lenovo ThinkPad X1 Carbon Gen 9 14\" i7-1165G7 16GB RAM 512GB SSD Win 11 Pro",
+      "leafCategoryIds": ["177"],
+      "categories": [
+        {"categoryId": "177", "categoryName": "PC Laptops & Netbooks"},
+        {"categoryId": "58058", "categoryName": "Computers/Tablets & Networking"}
+      ],
+      "image": {"imageUrl": "https://i.ebayimg.com/images/g/x1c9AAOSw/s-l225.jpg"},
+      "price": {"value": "449.99", "currency": "GBP"},
+      "itemHref": "https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110551991234%7C0",
+      "seller": {
+        "username": "refurb_laptops_uk",
+        "feedbackPercentage": "99.4",
+        "feedbackScore": 15234
+      },
+      "condition": "Used",
+      "conditionId": "3000",
+      "thumbnailImages": [
+        {"imageUrl": "https://i.ebayimg.com/images/g/x1c9AAOSw/s-l1600.jpg"}
+      ],
+      "shippingOptions": [
+        {
+          "shippingCostType": "FIXED",
+          "shippingCost": {"value": "0.00", "currency": "GBP"}
+        }
+      ],
+      "buyingOptions": ["FIXED_PRICE", "BEST_OFFER"],
+      "itemWebUrl": "https://www.sandbox.ebay.co.uk/itm/110551991234",
+      "itemLocation": {"postalCode": "M1***", "country": "GB"},
+      "adultOnly": false,
+      "legacyItemId": "110551991234",
+      "availableCoupons": false,
+      "itemOriginDate": "2026-11-02T09:15:00.000Z",
+      "itemCreationDate": "2026-11-02T09:15:00.000Z",
+      "topRatedBuyingExperience": true,
+      "priorityListing": false,
+      "listingMarketplaceId": "EBAY_GB"
+    },
+    {
+      "itemId": "v1|110551995678|0",
+      "title": "ThinkPad X1 Carbon 6th Gen - spares or repairs, no charger",
+      "leafCategoryIds": ["177"],
+      "categories": [
+        {"categoryId": "177", "categoryName": "PC Laptops & Netbooks"}
+      ],
+      "price": {"value": "62.00", "currency": "GBP"},
+      "itemHref": "https://api.sandbox.ebay.com/buy/browse/v1/item/v1%7C110551995678%7C0",
+      "seller": {
+        "username": "attic_clearout_leeds",
+        "feedbackPercentage": "100.0",
+        "feedbackScore": 212
+      },
+      "condition": "For parts or not working",
+      "conditionId": "7000",
+      "shippingOptions": [
+        {
+          "shippingCostType": "FIXED",
+          "shippingCost": {"value": "8.95", "currency": "GBP"}
+        }
+      ],
+      "buyingOptions": ["AUCTION"],
+      "bidCount": 7,
+      "currentBidPrice": {"value": "62.00", "currency": "GBP"},
+      "itemEndDate": "2026-12-23T19:30:00.000Z",
+      "itemWebUrl": "https://www.sandbox.ebay.co.uk/itm/110551995678",
+      "itemLocation": {"postalCode": "LS1***", "country": "GB"},
+      "adultOnly": false,
+      "legacyItemId": "110551995678",
+      "availableCoupons": false,
+      "itemOriginDate": "2026-12-16T19:30:00.000Z",
+      "itemCreationDate": "2026-12-16T19:30:00.000Z",
+      "topRatedBuyingExperience": false,
+      "priorityListing": false,
+      "listingMarketplaceId": "EBAY_GB"
+    }
+  ]
+}

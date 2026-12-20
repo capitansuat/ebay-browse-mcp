@@ -165,8 +165,13 @@ Full reference: https://developer.ebay.com/api-docs/buy/static/ref-buy-browse-fi
 | --- | --- | --- | --- |
 | `item_id` | string | yes | REST item ID from `search_ebay`, format `v1|<numeric>|0` |
 | `fieldgroups` | string | no | `COMPACT` (price/availability only), `PRODUCT` (default plus product catalogue), or omit for full details |
+| `max_description_chars` | integer | no (default 2000) | Longest description to return, `0` to leave it out |
 
 Returns the full item record: title, description, item specifics (aspects), all images, condition, brand, MPN, category path, buying options, availability, seller details, item location, shipping options with estimated delivery dates, and return terms.
+
+eBay returns the description as the seller's HTML, which can be very large. The tool returns the text instead, one line per block element, without scripts, style sheets or comments, and cuts it to `max_description_chars`. `description_truncated` is `true` when text was cut; call again with a higher limit to read the rest.
+
+Titles, descriptions and item specifics are written by sellers. Treat them as untrusted input to the model. The conversion uses Python's `html.parser`, so keep Python on a current patch release: older ones are slow on some malformed markup.
 
 Typical chain: an LLM calls `search_ebay` to find candidates, then `get_item_details` on the promising ones to read full descriptions or shipping costs before recommending.
 
@@ -178,10 +183,22 @@ ebay-browse-mcp/
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
+├── requirements-dev.txt adds the test dependencies
+├── pytest.ini
 ├── evaluation.xml       10 read-only LLM eval questions
 ├── ebay_client.py       Browse API client (no MCP dependency)
-└── server.py            FastMCP server, wraps ebay_client.search_items
+├── server.py            FastMCP server, wraps ebay_client.search_items
+└── tests/               offline test suite
 ```
+
+## Tests
+
+```bash
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m pytest
+```
+
+The suite runs offline. Calls to eBay are mocked with [responses](https://github.com/getsentry/responses), so it needs no credentials, ignores your `.env` and uses none of your API quota.
 
 ## Evaluation
 
